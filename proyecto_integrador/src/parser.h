@@ -9,6 +9,7 @@ typedef struct {
     Token current;
     const char *path;
     int failed;
+    int errors;
 } Parser;
 
 void parser_init(Parser *p, const char *source,

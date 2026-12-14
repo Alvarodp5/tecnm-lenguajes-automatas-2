@@ -1,0 +1,74 @@
+[
+    {
+        "archivo": "01_ambitos.lj",
+        "modo": "--run",
+        "retorno": 0,
+        "esperado": "20\n10"
+    },
+    {
+        "archivo": "02_ciclo.lj",
+        "modo": "--run",
+        "retorno": 0,
+        "esperado": "1\n2\n3"
+    },
+    {
+        "archivo": "03_no_declarada.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "E01"
+    },
+    {
+        "archivo": "04_sin_inicializar.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "E01"
+    },
+    {
+        "archivo": "05_unario.lj",
+        "modo": "--run",
+        "retorno": 0,
+        "esperado": "5"
+    },
+    {
+        "archivo": "06_sin_llaves.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "S01"
+    },
+    {
+        "archivo": "07_multiples.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "S01"
+    },
+    {
+        "archivo": "08_limite.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "S01"
+    },
+    {
+        "archivo": "09_rama_incompleta.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "E01"
+    },
+    {
+        "archivo": "10_ambas_ramas.lj",
+        "modo": "--run",
+        "retorno": 0,
+        "esperado": "5"
+    },
+    {
+        "archivo": "11_ciclo_inicializacion.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "E01"
+    },
+    {
+        "archivo": "12_division_cero.lj",
+        "modo": "--check",
+        "retorno": 1,
+        "esperado": "E04"
+    }
+]

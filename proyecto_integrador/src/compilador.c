@@ -3,6 +3,7 @@
 #include "parser.h"
 #include "ast.h"
 #include "semantica.h"
+#include "interprete.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -92,7 +93,8 @@ int compilar(const char *ruta, const char *modo) {
     if (strcmp(modo, "--tokens") == 0) {
         result = show_tokens(source, ruta);
     } else if (strcmp(modo, "--ast") == 0 ||
-               strcmp(modo, "--check") == 0) {
+               strcmp(modo, "--check") == 0 ||
+               strcmp(modo, "--run") == 0) {
         Parser parser;
 
         parser_init(&parser, source, ruta);
@@ -106,8 +108,19 @@ int compilar(const char *ruta, const char *modo) {
             putchar('\n');
         }
 
-        if (!parser.failed && strcmp(modo, "--check") == 0)
+        if (!parser.failed &&
+            (strcmp(modo, "--check") == 0 ||
+             strcmp(modo, "--run") == 0)) {
+
             result = revisar_semantica(root, ruta);
+
+            if (result == 0)
+                result = revisar_divisiones(root, ruta);
+
+            if (result == 0 &&
+                strcmp(modo, "--run") == 0)
+                result = ejecutar_programa(root, ruta);
+        }
 
         ast_free(root);
     } else {

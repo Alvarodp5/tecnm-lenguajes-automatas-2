@@ -60,3 +60,41 @@ los integrantes del equipo.
 
 Se utilizó IA como apoyo para desarrollar y revisar
 la implementación. Su uso se registra en la bitácora.
+
+
+## Hito 2 - Entrega verificada
+
+- Estudiante: Alvaro Dzib Poot
+- Matricula: 24531397
+- Track: C
+
+### Funcionalidades
+
+- Tabla de simbolos.
+- Ambitos anidados y sombreado.
+- Condicionales y ciclos.
+- Interprete mediante --run.
+- Diagnosticos E01, E02, E04 y S01.
+
+### Resultados
+
+| Evaluacion | Resultado |
+|---|---|
+| Hito 1 | 4/4 |
+| Hito 2 | 14/14 |
+| Pruebas propias | 12/12 |
+| Total | 30/30 |
+
+### Comandos de verificacion
+
+    make
+    make test-hito1
+    make test-hito2
+    python3 pruebas_propias/hito2/run.py
+
+### Documentacion
+
+- [Entrega Hito 2](docs/entrega_hito2.md)
+- [Bitacora C-R-E-O](docs/bitacora_creo_hito2.md)
+
+Etiqueta prevista: v0.2-hito2

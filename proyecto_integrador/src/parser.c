@@ -21,7 +21,8 @@ static void next(Parser *p) {
 }
 
 static void error(Parser *p, const char *message) {
-    if (!p->failed) {
+    if (!p->failed && p->errors < 20) {
+        p->errors++;
         printf("%s:%d:%d: error S01: %s\n",
                p->path,
                p->current.line,
@@ -94,6 +95,8 @@ static Ast *unary(Parser *p) {
 
 static Ast *binary(Token op, Ast *left, Ast *right) {
     Ast *result = ast_new(op.start, op.length, 0);
+    result->line = op.line;
+    result->column = op.column;
     ast_add(result, left);
     ast_add(result, right);
     return result;
@@ -151,15 +154,43 @@ static Ast *expression(Parser *p) {
     return left;
 }
 
+
+static void recover(Parser *p, int inside_block) {
+    while (p->current.kind != TOK_EOF &&
+           !token_equals(p->current, ";") &&
+           !token_equals(p->current, "}")) {
+        next(p);
+    }
+
+    if (token_equals(p->current, ";"))
+        next(p);
+    else if (!inside_block &&
+             token_equals(p->current, "}"))
+        next(p);
+
+    p->failed = 0;
+}
+
 static Ast *block(Parser *p) {
     Ast *result = node("bloque");
 
     expect(p, "{");
 
-    while (!p->failed &&
-           p->current.kind != TOK_EOF &&
-           !token_equals(p->current, "}")) {
-        ast_add(result, statement(p));
+    if (p->failed)
+        return result;
+
+    while (p->current.kind != TOK_EOF &&
+           !token_equals(p->current, "}") &&
+           p->errors < 20) {
+
+        Ast *child = statement(p);
+
+        if (p->failed) {
+            ast_free(child);
+            recover(p, 1);
+        } else {
+            ast_add(result, child);
+        }
     }
 
     expect(p, "}");
@@ -244,14 +275,27 @@ void parser_init(Parser *p, const char *source,
     lexer_init(&p->lexer, source);
     p->path = path;
     p->failed = 0;
+    p->errors = 0;
     next(p);
 }
+
 
 Ast *parser_program(Parser *p) {
     Ast *root = node("programa");
 
-    while (!p->failed && p->current.kind != TOK_EOF)
-        ast_add(root, statement(p));
+    while (p->current.kind != TOK_EOF &&
+           p->errors < 20) {
 
+        Ast *child = statement(p);
+
+        if (p->failed) {
+            ast_free(child);
+            recover(p, 0);
+        } else {
+            ast_add(root, child);
+        }
+    }
+
+    p->failed = p->errors > 0;
     return root;
 }

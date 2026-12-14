@@ -60,3 +60,15 @@ Fecha: 14/12/2026
 2. Quedan pendientes los modos run, tac y asm,
    además de completar el análisis semántico.
 3. El siguiente paso es desarrollar el Hito 2.
+
+## Hito 2 - Analisis semantico e interprete
+
+- Analizador sintactico actualizado.
+- Tabla de simbolos y ambitos anidados.
+- Validacion de inicializacion de variables.
+- Interprete funcional mediante --run.
+- Diagnosticos E01, E02, E04 y S01.
+- Hito 1: 4/4.
+- Hito 2: 14/14.
+- Pruebas propias: 12/12.
+- Documentacion y bitacora C-R-E-O.
