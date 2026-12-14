@@ -58,7 +58,7 @@ Las pruebas adicionales se registran en:
     make clean && make
     make test
     make test-hito4
-    python3 pruebas_propias/hito4/run.py
+    python3 tests/propias/hito4/run.py
 
 ## 6. Evidencia ELF
 

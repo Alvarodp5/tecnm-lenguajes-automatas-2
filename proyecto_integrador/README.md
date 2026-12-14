@@ -95,7 +95,7 @@ La evaluacion final corresponde al docente.
 
 ## Pruebas adicionales del Hito 4
 
-    python3 pruebas_propias/hito4/run.py
+    python3 tests/propias/hito4/run.py
 
 Resultado comprobado: 7/7 pruebas superadas.
 

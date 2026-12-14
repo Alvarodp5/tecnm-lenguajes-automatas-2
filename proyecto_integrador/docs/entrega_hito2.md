@@ -58,7 +58,7 @@ semantica y ejecucion de programas.
 
     make test-hito1
     make test-hito2
-    python3 pruebas_propias/hito2/run.py
+    python3 tests/propias/hito2/run.py
 
 ## 7. Resultados obtenidos
 
@@ -71,9 +71,9 @@ semantica y ejecucion de programas.
 
 ## 8. Demostracion
 
-    ./lenguajito pruebas_propias/hito2/01_ambitos.lj --run
-    ./lenguajito pruebas_propias/hito2/02_ciclo.lj --run
-    ./lenguajito pruebas_propias/hito2/12_division_cero.lj --check
+    ./lenguajito tests/propias/hito2/01_ambitos.lj --run
+    ./lenguajito tests/propias/hito2/02_ciclo.lj --run
+    ./lenguajito tests/propias/hito2/12_division_cero.lj --check
 
 ## 9. Conclusion
 

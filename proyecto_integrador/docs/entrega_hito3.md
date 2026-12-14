@@ -41,8 +41,8 @@ Resultado comprobado: 15/15 pruebas superadas.
 
 ## 5. Demostracion
 
-    ./lenguajito pruebas_propias/hito3/01_plegado.lj --tac
-    ./lenguajito pruebas_propias/hito3/02_codigo_muerto.lj --tac
+    ./lenguajito tests/propias/hito3/01_plegado.lj --tac
+    ./lenguajito tests/propias/hito3/02_codigo_muerto.lj --tac
 
 El primer programa demuestra el plegado de constantes.
 El segundo demuestra la eliminacion de temporales

@@ -3,7 +3,7 @@ import subprocess
 import tempfile
 
 raiz = Path(__file__).resolve().parent
-binario = raiz.parent.parent / "lenguajito"
+binario = raiz.parent.parent.parent / "lenguajito"
 
 casos = {
     "01_plegado.lj": "10\n30\n",

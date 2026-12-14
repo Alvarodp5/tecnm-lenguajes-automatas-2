@@ -20,8 +20,8 @@ Duracion prevista: 5 minutos.
 
 ## Minuto 4 - Optimizacion
 
-    ./lenguajito pruebas_propias/hito3/01_plegado.lj --tac
-    ./lenguajito pruebas_propias/hito3/02_codigo_muerto.lj --tac
+    ./lenguajito tests/propias/hito3/01_plegado.lj --tac
+    ./lenguajito tests/propias/hito3/02_codigo_muerto.lj --tac
 
 ## Minuto 5 - Binario ELF
 

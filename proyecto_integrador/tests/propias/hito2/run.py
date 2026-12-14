@@ -3,7 +3,7 @@ import subprocess
 from pathlib import Path
 
 base = Path(__file__).resolve().parent
-root = base.parent.parent
+root = base.parent.parent.parent
 
 casos = json.loads(
     (base / "casos.json").read_text()
