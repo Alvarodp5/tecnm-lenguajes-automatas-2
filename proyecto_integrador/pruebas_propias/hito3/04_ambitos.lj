@@ -1,0 +1,6 @@
+int x = 15;
+{
+    int x = 25;
+    print(x);
+}
+print(x);
