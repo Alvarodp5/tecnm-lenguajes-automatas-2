@@ -7,7 +7,7 @@
 - Materia: Lenguajes y Automatas II
 - Docente: MCC. Ivan Marquez Larios
 - Track: C
-- Etiqueta prevista: v0.3-hito3
+- Etiqueta de entrega: v0.3-hito3
 
 ## 1. Objetivo
 

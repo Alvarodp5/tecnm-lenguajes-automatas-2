@@ -72,3 +72,19 @@ Fecha: 14/12/2026
 - Hito 2: 14/14.
 - Pruebas propias: 12/12.
 - Documentacion y bitacora C-R-E-O.
+
+## Registro retrospectivo - Hito 3
+
+1. Compila mediante make clean && make.
+2. Se implemento TAC, plegado y eliminacion de codigo muerto.
+3. Se comprobaron 15/15 pruebas del Hito 3.
+
+## Registro retrospectivo - Hito 4
+
+1. Compila mediante make clean && make.
+2. Se implemento el backend y la ejecucion nativa ELF.
+3. Se comprobaron 16/16 pruebas del Hito 4 y 20/20 generales.
+
+Estos registros documentan el trabajo realizado.
+No acreditan la presentacion de los avances en las
+fechas originales de las sesiones.

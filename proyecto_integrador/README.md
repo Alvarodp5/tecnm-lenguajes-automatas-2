@@ -2,99 +2,104 @@
 
 ## Datos generales
 
-- Estudiante: Álvaro Dzib
-- Matrícula: Pendiente
-- Materia: Lenguajes y Autómatas II
-- Docente: MCC. Iván Márquez Larios
-- Track: C
-- Entrega: Hito 1
-
-## Descripción
-
-Compilador modular desarrollado en C11 para el lenguaje
-Lenguajito, mediante análisis descendente recursivo.
-
-## Qué funciona
-
-- Análisis léxico y generación de tokens.
-- Construcción e impresión del AST.
-- Precedencia de operadores.
-- Declaraciones y asignaciones.
-- Diagnósticos S01, E01 y E02.
-- Tabla de símbolos inicial.
-- Pruebas oficiales del Hito 1: 4/4.
-
-## Qué falta
-
-- Completar la semántica de estructuras de control.
-- Recuperación de múltiples errores sintácticos.
-- Diagnóstico E04.
-- Ejecución de programas.
-- Generación y optimización de TAC.
-- Generación de ensamblador y binario ELF.
-
-## Compilación
-
-    make clean
-    make
-    make test-hito1
-
-## Demostración
-
-    ./lenguajito tests/hito1/01_expresion.lj --tokens
-    ./lenguajito tests/hito1/01_expresion.lj --ast
-    ./lenguajito tests/hito1/04_invalida.lj --check
-
-## Documentación
-
-- docs/gramatica.md
-- docs/guia-proyecto.md
-- docs/avances.md
-- docs/entrega_hito1.md
-- docs/bitacora_creo_hito1.md
-
-## Participación
-
-El reparto de actividades deberá ser confirmado por
-los integrantes del equipo.
-
-Se utilizó IA como apoyo para desarrollar y revisar
-la implementación. Su uso se registra en la bitácora.
-
-
-## Hito 2 - Entrega verificada
-
 - Estudiante: Alvaro Dzib Poot
 - Matricula: 24531397
+- Materia: Lenguajes y Automatas II
+- Docente: MCC. Ivan Marquez Larios
 - Track: C
 
-### Funcionalidades
+## Descripcion
 
-- Tabla de simbolos.
-- Ambitos anidados y sombreado.
-- Condicionales y ciclos.
-- Interprete mediante --run.
-- Diagnosticos E01, E02, E04 y S01.
+Compilador modular desarrollado en C11 para Lenguajito.
 
-### Resultados
+## Funcionalidades
+
+- Hito 1: analisis lexico, sintactico y AST.
+- Hito 2: semantica, ambitos y diagnosticos.
+- Hito 3: TAC y optimizacion.
+- Hito 4: ensamblador y ejecucion nativa ELF.
+
+## Requisitos
+
+- Linux x86-64 o Ubuntu WSL.
+- GCC.
+- GNU Assembler.
+- Make.
+- Python 3.
+
+## Compilacion
+
+    make clean && make
+
+## Pruebas
+
+    make test-hito1
+    make test-hito2
+    make test-hito3
+    make test-hito4
+    make test
+
+## Resultados comprobados
 
 | Evaluacion | Resultado |
 |---|---|
 | Hito 1 | 4/4 |
 | Hito 2 | 14/14 |
-| Pruebas propias | 12/12 |
-| Total | 30/30 |
+| Hito 3 | 15/15 |
+| Hito 4 | 16/16 |
+| General | 20/20 |
 
-### Comandos de verificacion
+## Modos disponibles
 
-    make
-    make test-hito1
-    make test-hito2
-    python3 pruebas_propias/hito2/run.py
+    ./lenguajito tests/validos/01_suma.lj --tokens
+    ./lenguajito tests/validos/01_suma.lj --ast
+    ./lenguajito tests/validos/01_suma.lj --check
+    ./lenguajito tests/validos/01_suma.lj --tac
+    ./lenguajito tests/validos/01_suma.lj --asm
+    ./lenguajito tests/validos/01_suma.lj --run
 
-### Documentacion
+## Documentacion
 
+- [Entrega Hito 1](docs/entrega_hito1.md)
 - [Entrega Hito 2](docs/entrega_hito2.md)
-- [Bitacora C-R-E-O](docs/bitacora_creo_hito2.md)
+- [Entrega Hito 3](docs/entrega_hito3.md)
+- [Entrega Hito 4](docs/entrega_hito4.md)
+- [Bitacora Hito 3](docs/bitacora_creo_hito3.md)
+- [Bitacora Hito 4](docs/bitacora_creo_hito4.md)
+- [Avances](docs/avances.md)
+- [Demo final](docs/demo_hito4.md)
+- [Evidencias](entrega_hito4/evidencias.txt)
 
-Etiqueta prevista: v0.2-hito2
+## Etiquetas de entrega
+
+- v0.1-hito1
+- v0.2-hito2
+- v0.3-hito3
+- v1.0-hito4
+
+## Limitaciones
+
+El backend requiere Linux x86-64 y las herramientas
+de ensamblado y enlace instaladas.
+
+No se han verificado exhaustivamente todos los
+casos extremos de aritmetica.
+
+## Participacion y auditoria
+
+Se utilizo ChatGPT como asistencia tecnica.
+La participacion individual y la revision personal
+deben confirmarse antes de la demostracion.
+
+La evaluacion final corresponde al docente.
+
+## Pruebas adicionales del Hito 4
+
+    python3 pruebas_propias/hito4/run.py
+
+Resultado comprobado: 7/7 pruebas superadas.
+
+## Evidencias TAC
+
+- [Plegado de constantes](entrega_hito3/01_plegado.tac)
+- [Eliminacion de codigo muerto](entrega_hito3/02_codigo_muerto.tac)

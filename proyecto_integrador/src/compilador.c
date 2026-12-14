@@ -5,6 +5,8 @@
 #include "semantica.h"
 #include "interprete.h"
 #include "tac.h"
+#include "codegen.h"
+#include "ejecutor.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -96,7 +98,8 @@ int compilar(const char *ruta, const char *modo) {
     } else if (strcmp(modo, "--ast") == 0 ||
                strcmp(modo, "--check") == 0 ||
                strcmp(modo, "--run") == 0 ||
-               strcmp(modo, "--tac") == 0) {
+               strcmp(modo, "--tac") == 0 ||
+               strcmp(modo, "--asm") == 0) {
         Parser parser;
 
         parser_init(&parser, source, ruta);
@@ -113,7 +116,8 @@ int compilar(const char *ruta, const char *modo) {
         if (!parser.failed &&
             (strcmp(modo, "--check") == 0 ||
              strcmp(modo, "--run") == 0 ||
-             strcmp(modo, "--tac") == 0)) {
+             strcmp(modo, "--tac") == 0 ||
+             strcmp(modo, "--asm") == 0)) {
 
             result = revisar_semantica(root, ruta);
 
@@ -122,11 +126,15 @@ int compilar(const char *ruta, const char *modo) {
 
             if (result == 0 &&
                 strcmp(modo, "--run") == 0)
-                result = ejecutar_programa(root, ruta);
+                result = ejecutar_nativo(root);
 
             if (result == 0 &&
                 strcmp(modo, "--tac") == 0)
                 result = generar_tac(root);
+
+            if (result == 0 &&
+                strcmp(modo, "--asm") == 0)
+                result = generar_asm(root);
         }
 
         ast_free(root);

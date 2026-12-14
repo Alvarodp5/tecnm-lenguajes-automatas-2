@@ -333,14 +333,14 @@ static void sentencia(Generador *g, const Ast *n) {
     }
 }
 
-int generar_tac(const Ast *root) {
+int generar_tac_archivo(const Ast *root, FILE *out) {
     Generador g = {0};
     sentencia(&g, root);
     optimizar(&g);
 
     for (size_t i = 0; i < g.cantidad; i++) {
         if (g.lineas[i]) {
-            fputs(g.lineas[i], stdout);
+            fputs(g.lineas[i], out);
             free(g.lineas[i]);
         }
     }
@@ -348,4 +348,8 @@ int generar_tac(const Ast *root) {
     free(g.lineas);
     limpiar(&g, NULL);
     return 0;
+}
+
+int generar_tac(const Ast *root) {
+    return generar_tac_archivo(root, stdout);
 }
